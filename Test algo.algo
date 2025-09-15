@@ -1,0 +1,30 @@
+ALGORITHM analyse_phrase
+VAR
+  caractere : CHAR;
+  phrase : STRING;
+  longueur, nb_mots, nb_voyelles : INTEGER := 0;
+BEGIN
+  READ(phrase);
+  FOR caracter IN phrase DO
+    IF (caracter='.') THEN
+      break;
+    END_IF
+    IF (caracter ≠ '.') THEN
+      longueur := longueur+1;
+      IF (caracter=" ") THEN
+        nb_mots:= nb_mots+1;
+      END_IF
+      
+    END_IF 
+
+    IF (caracter IN ["a","e","i","o","u","A","E","I","O","U"]) THEN
+      nb_voyelles:= nb_voyelles+1;
+    END_IF
+
+  END_FOR
+  
+  WRITE("La longueur :",longueur);
+  WRITE("Le Nombre de voyelles :",nb_voyelles);
+  WRITE("Le Nombre de mots :",nb_mots);
+END
+
